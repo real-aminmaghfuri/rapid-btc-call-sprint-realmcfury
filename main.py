@@ -1,7 +1,9 @@
 import os
 
-ENTRY = "Quantum fears \u2014 not broken fundamentals \u2014 flushed $3.6B of leverage as BTC tagged $42k; BTC reclaims $48,000 before Monday's US open."
+# This script does one thing: it writes the single line below to entry.txt.
+ENTRY = "November ETF outflows hit a record $6.2B; BTC retests $40,000 by Monday's US open."
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
+output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+os.makedirs(output_dir, exist_ok=True)
+with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8", newline="") as f:
     f.write(ENTRY)
